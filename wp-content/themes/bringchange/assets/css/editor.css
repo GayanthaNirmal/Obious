@@ -1,0 +1,35 @@
+/*
+ * Editor-only adjustments. style.css is loaded into the canvas as well
+ * (see add_editor_style in functions.php) — this file only fixes things
+ * that behave differently inside the block editor.
+ */
+
+/* The editor canvas has no <main>, sections sit at the root. */
+.editor-styles-wrapper {
+  font-family: var(--bc-font-body);
+  color: var(--bc-ink);
+}
+
+/* Reveal states must never hide content while editing. */
+.editor-styles-wrapper .bc-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* No sticky header inside the canvas — it would cover the toolbar. */
+.editor-styles-wrapper .bc-header {
+  position: static;
+}
+
+/* Parallax images: show them un-scaled while editing. */
+.editor-styles-wrapper .bc-parallax img {
+  transform: none;
+}
+
+/* The floating hero arrow is decorative; keep it out of the way. */
+.editor-styles-wrapper .bc-scroll-arrow {
+  position: static;
+  display: inline-block;
+  animation: none;
+  margin-left: 0;
+}

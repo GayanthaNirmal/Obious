@@ -1,0 +1,669 @@
+/*
+Theme Name:        BringChange
+Theme URI:         https://example.com/bringchange
+Author:            Gayan Thathsara
+Author URI:        https://example.com
+Description:       A custom one-page Gutenberg landing theme inspired by bold foundation-style design. Fully editable in the block editor: video hero, story grids, program lists and donate CTA. Ships with GSAP ScrollTrigger animations, Lenis smooth scrolling, image parallax and a custom cursor.
+Version:           1.0.0
+Requires at least: 6.5
+Tested up to:      6.8
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       bringchange
+Tags:              one-column, custom-colors, editor-style, block-patterns, landing-page
+*/
+
+/* -------------------------------------------------------------------------
+ * 1. Custom properties (kept in sync with theme.json presets)
+ * ---------------------------------------------------------------------- */
+:root {
+  --bc-blue: #0a46e4;
+  --bc-blue-dark: #0733ac;
+  --bc-navy: #12265c;
+  --bc-midnight: #071231;
+  --bc-yellow: #ffc72c;
+  --bc-ink: #101a33;
+  --bc-paper: #ffffff;
+  --bc-mist: #f4f6fb;
+
+  --bc-font-body: "Gotham", -apple-system, "Segoe UI", sans-serif;
+  --bc-font-display: "Gotham Ultra", "Gotham", sans-serif;
+  --bc-font-serif: "Chronicle Display", Georgia, serif;
+
+  --bc-content: 1200px;
+  --bc-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --bc-section: clamp(4rem, 9vw, 7.5rem);
+  --bc-radius: 2px;
+  --bc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Base
+ * ---------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--bc-font-body);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--bc-ink);
+  background: var(--bc-paper);
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bc-yellow);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--bc-yellow);
+  color: var(--bc-ink);
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Typography
+ * ---------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.6em;
+  font-family: var(--bc-font-body);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+h1 { font-size: clamp(2.75rem, 8vw, 6.5rem); }
+h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+h4 { font-size: 1.125rem; }
+
+p {
+  margin: 0 0 1.2em;
+}
+
+/* Big uppercase display headline — "BRING CHANGE HOME" */
+.bc-display {
+  font-family: var(--bc-font-display);
+  font-weight: 400; /* Gotham Ultra is a single ultra-heavy cut */
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+/* Editorial serif headline — "A global center for change." */
+h1.bc-serif,
+h2.bc-serif,
+h3.bc-serif,
+.bc-serif h1,
+.bc-serif h2,
+.bc-serif h3 {
+  font-family: var(--bc-font-serif);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: 0;
+}
+
+/* Small uppercase meta label — "PRESIDENTIAL HISTORY • STORIES" */
+.bc-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.75rem;
+}
+
+.bc-label--blue { color: var(--bc-blue); }
+
+/* -------------------------------------------------------------------------
+ * 4. Layout helpers
+ * ---------------------------------------------------------------------- */
+.bc-section {
+  padding: var(--bc-section) var(--bc-gutter);
+}
+
+/* Stacked cards inside columns */
+.bc-card {
+  margin-bottom: 2.25rem;
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Arrow links — "Learn more →"
+ * ---------------------------------------------------------------------- */
+.bc-arrow-link a,
+a.bc-arrow-link {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-transform: none;
+  text-decoration: none;
+  color: var(--bc-blue);
+  position: relative;
+}
+
+.bc-arrow-link a::after,
+a.bc-arrow-link::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 0.45em;
+  transition: transform 0.35s var(--bc-ease);
+}
+
+.bc-arrow-link a:hover::after,
+a.bc-arrow-link:hover::after {
+  transform: translateX(0.35em);
+}
+
+.bc-arrow-link a::before,
+a.bc-arrow-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--bc-ease);
+}
+
+.bc-arrow-link a:hover::before,
+a.bc-arrow-link:hover::before {
+  transform: scaleX(1);
+}
+
+.bc-arrow-link--light a,
+.bc-arrow-link--light a:hover {
+  color: #fff;
+}
+
+.bc-arrow-link--dark a,
+.bc-arrow-link--dark a:hover {
+  color: var(--bc-ink);
+}
+
+/* -------------------------------------------------------------------------
+ * 6. Header / navigation
+ * ---------------------------------------------------------------------- */
+.bc-header {
+  position: sticky;
+  top: 0;
+  background: var(--bc-blue);
+  color: #fff;
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+
+.bc-header.is-stuck {
+  box-shadow: 0 10px 30px rgba(7, 18, 49, 0.35);
+}
+
+.bc-header .bc-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--bc-content);
+  margin: 0 auto;
+  padding: 0.9rem var(--bc-gutter);
+}
+
+.bc-header p {
+  margin: 0;
+}
+
+.bc-header .bc-brand {
+  font-family: var(--bc-font-display);
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.bc-nav {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.bc-nav a {
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.bc-nav a:hover {
+  border-bottom-color: var(--bc-yellow);
+}
+
+/* -------------------------------------------------------------------------
+ * 7. Buttons (core button block, themed)
+ * ---------------------------------------------------------------------- */
+.wp-block-button__link {
+  font-family: var(--bc-font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--bc-radius);
+  padding: 0.9em 2em;
+  transition: transform 0.3s var(--bc-ease), background-color 0.25s ease, color 0.25s ease;
+}
+
+.wp-block-button__link:hover {
+  transform: translateY(-2px);
+}
+
+.bc-btn-yellow .wp-block-button__link {
+  background: var(--bc-yellow);
+  color: var(--bc-ink);
+}
+
+.bc-btn-yellow .wp-block-button__link:hover {
+  background: #ffd75e;
+  color: var(--bc-ink);
+}
+
+.bc-btn-white .wp-block-button__link {
+  background: #fff;
+  color: var(--bc-blue);
+}
+
+.bc-btn-white .wp-block-button__link:hover {
+  background: var(--bc-yellow);
+  color: var(--bc-ink);
+}
+
+/* -------------------------------------------------------------------------
+ * 8. Hero
+ * ---------------------------------------------------------------------- */
+.bc-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Cinematic bottom fade for depth */
+.bc-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(to bottom, transparent, rgba(5, 8, 20, 0.65));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bc-hero .wp-block-cover__inner-container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--bc-content);
+  padding: 0 var(--bc-gutter);
+}
+
+.bc-hero h1 {
+  color: #fff;
+  margin-bottom: 0.35em;
+}
+
+/* Split-headline pieces (created by main.js) */
+html.bc-js .bc-hero__title {
+  opacity: 0; /* revealed by the character animation */
+}
+
+.bc-hero__title .bc-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.bc-hero__title .bc-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Yellow marker swipe behind the last word */
+.bc-word__marker {
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.02em;
+  height: 0.18em;
+  background: var(--bc-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bc-hero .bc-hero__tagline {
+  color: #fff;
+  font-size: clamp(1.05rem, 1.8vw, 1.375rem);
+  font-weight: 500;
+}
+
+/* Scroll-down arrow */
+.bc-scroll-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 6vh;
+  z-index: 3;
+  margin-left: -1rem;
+  pointer-events: none;
+  animation: bc-float 1.1s ease-in-out infinite alternate both;
+}
+
+.bc-scroll-arrow svg {
+  transform: rotate(90deg);
+  stroke: #fff;
+  width: 2rem;
+  height: auto;
+}
+
+@keyframes bc-float {
+  from { transform: translateY(-40%); }
+  to   { transform: translateY(40%); }
+}
+
+/* -------------------------------------------------------------------------
+ * 9. Panels (solid colour statement cards)
+ * ---------------------------------------------------------------------- */
+.bc-panel {
+  border-radius: var(--bc-radius);
+  padding: clamp(2rem, 4vw, 3.25rem);
+}
+
+.bc-panel h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.7rem, 2.5vw, 2.55rem);
+}
+
+.bc-panel h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+}
+
+.bc-panel h2,
+.bc-panel h3 {
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+
+.bc-panel--navy   { background: var(--bc-navy); color: #fff; }
+.bc-panel--blue   { background: var(--bc-blue); color: #fff; }
+.bc-panel--yellow { background: var(--bc-yellow); color: var(--bc-ink); }
+
+/* -------------------------------------------------------------------------
+ * 10. Cards
+ * ---------------------------------------------------------------------- */
+.bc-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-card figure {
+  overflow: hidden;
+  border-radius: var(--bc-radius);
+  margin-bottom: 1.25rem;
+}
+
+.bc-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.8s var(--bc-ease);
+}
+
+.bc-card:hover img {
+  transform: scale(1.05);
+}
+
+.bc-card .bc-label {
+  color: var(--bc-blue);
+  margin-bottom: 0.4rem;
+}
+
+.bc-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.bc-card p {
+  font-size: 0.9375rem;
+  color: #43506e;
+  margin-bottom: 0.9rem;
+}
+
+/* -------------------------------------------------------------------------
+ * 11. Mission statement
+ * ---------------------------------------------------------------------- */
+.bc-mission p:not(.bc-arrow-link) {
+  font-family: var(--bc-font-serif);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.18;
+  margin-bottom: 1em;
+}
+
+.bc-mission img,
+.bc-donate h2 img {
+  display: inline-block;
+  vertical-align: middle;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 999px;
+  margin: 0 0.12em;
+}
+
+/* -------------------------------------------------------------------------
+ * 12. Full-width parallax figure
+ * ---------------------------------------------------------------------- */
+.bc-parallax {
+  overflow: hidden;
+}
+
+.bc-parallax img {
+  width: 100%;
+  height: min(80vh, 640px);
+  object-fit: cover;
+  will-change: transform;
+  transform: scale(1.15);
+}
+
+/* -------------------------------------------------------------------------
+ * 13. Program list
+ * ---------------------------------------------------------------------- */
+.bc-program-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bc-program-list li {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #d8deeb;
+  transition: padding-left 0.35s var(--bc-ease), color 0.25s ease;
+}
+
+.bc-program-list li:hover {
+  padding-left: 0.75rem;
+  color: var(--bc-blue);
+}
+
+/* -------------------------------------------------------------------------
+ * 14. Donate CTA
+ * ---------------------------------------------------------------------- */
+.bc-donate {
+  background: var(--bc-blue);
+  color: #fff;
+}
+
+.bc-donate h2 {
+  color: #fff;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  margin-bottom: 0.3em;
+}
+
+.bc-donate .bc-donate__blurb {
+  font-size: clamp(1.05rem, 1.8vw, 1.375rem);
+  font-weight: 500;
+  max-width: 46ch;
+}
+
+.bc-donate img {
+  border-radius: var(--bc-radius);
+}
+
+/* -------------------------------------------------------------------------
+ * 15. Footer
+ * ---------------------------------------------------------------------- */
+.bc-footer {
+  background: var(--bc-midnight);
+  color: #c6d0e4;
+  font-size: 0.9rem;
+}
+
+.bc-footer a {
+  text-decoration: none;
+  color: #c6d0e4;
+  transition: color 0.2s ease;
+}
+
+.bc-footer a:hover {
+  color: #fff;
+}
+
+.bc-footer h4 {
+  color: #fff;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 1.1rem;
+}
+
+.bc-footer .bc-footer__brand {
+  font-family: var(--bc-font-display);
+  text-transform: uppercase;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.bc-footer .bc-footer__legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  font-size: 0.8125rem;
+  color: #8593b3;
+}
+
+/* -------------------------------------------------------------------------
+ * 16. Custom cursor
+ * ---------------------------------------------------------------------- */
+.bc-cursor,
+.bc-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10000;
+  opacity: 0;
+}
+
+.bc-cursor {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--bc-yellow);
+  mix-blend-mode: difference;
+}
+
+.bc-cursor-follower {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--bc-yellow);
+  transition: transform 0.3s var(--bc-ease), background-color 0.3s ease;
+}
+
+.bc-cursor-follower.is-hover {
+  transform: scale(1.8);
+  background: rgba(255, 199, 44, 0.15);
+}
+
+html.bc-cursor-on,
+html.bc-cursor-on a,
+html.bc-cursor-on button {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .bc-cursor,
+  .bc-cursor-follower {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * 17. Reveal-on-scroll initial states (JS removes them; no-JS stays visible)
+ * ---------------------------------------------------------------------- */
+html.bc-js .bc-reveal {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.bc-js .bc-reveal,
+  html.bc-js .bc-hero__title {
+    opacity: 1;
+  }
+  .bc-scroll-arrow {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * 18. Responsive tweaks
+ * ---------------------------------------------------------------------- */
+@media (max-width: 781px) {
+  .bc-panel {
+    margin-bottom: 1.5rem;
+  }
+  .bc-nav {
+    display: none; /* landing page: nav collapses, Donate button stays */
+  }
+}

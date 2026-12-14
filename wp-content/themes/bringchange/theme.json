@@ -1,0 +1,119 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1360px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "blue", "color": "#0a46e4", "name": "Foundation Blue" },
+        { "slug": "blue-dark", "color": "#0733ac", "name": "Deep Blue" },
+        { "slug": "navy", "color": "#12265c", "name": "Navy" },
+        { "slug": "midnight", "color": "#071231", "name": "Midnight" },
+        { "slug": "yellow", "color": "#ffc72c", "name": "Sunrise Yellow" },
+        { "slug": "ink", "color": "#101a33", "name": "Ink" },
+        { "slug": "mist", "color": "#f4f6fb", "name": "Mist" },
+        { "slug": "white", "color": "#ffffff", "name": "White" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontSizes": [
+        { "slug": "small", "size": "0.9375rem", "name": "Small" },
+        { "slug": "medium", "size": "1.0625rem", "name": "Body" },
+        { "slug": "large", "size": "clamp(1.25rem, 2vw, 1.5rem)", "name": "Large" },
+        { "slug": "x-large", "size": "clamp(2rem, 4.2vw, 3.375rem)", "name": "Heading" },
+        { "slug": "xx-large", "size": "clamp(2.75rem, 8vw, 6.5rem)", "name": "Display" }
+      ],
+      "fontFamilies": [
+        {
+          "slug": "gotham",
+          "name": "Gotham",
+          "fontFamily": "\"Gotham\", -apple-system, \"Segoe UI\", sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Gotham",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/Gotham-Book.otf" ]
+            },
+            {
+              "fontFamily": "Gotham",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/Gotham-Medium.otf" ]
+            },
+            {
+              "fontFamily": "Gotham",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/Gotham-Bold.otf" ]
+            },
+            {
+              "fontFamily": "Gotham",
+              "fontWeight": "900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/Gotham-Black.otf" ]
+            }
+          ]
+        },
+        {
+          "slug": "gotham-ultra",
+          "name": "Gotham Ultra (Display)",
+          "fontFamily": "\"Gotham Ultra\", \"Gotham\", sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Gotham Ultra",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/Gotham-Ultra.otf" ]
+            }
+          ]
+        },
+        {
+          "slug": "chronicle",
+          "name": "Chronicle Display",
+          "fontFamily": "\"Chronicle Display\", Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Chronicle Display",
+              "fontWeight": "900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/ChronicleDisplay-Black.otf" ]
+            }
+          ]
+        }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "rem", "vh", "vw", "%" ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--gotham)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.65"
+    },
+    "color": {
+      "text": "var(--wp--preset--color--ink)",
+      "background": "var(--wp--preset--color--white)"
+    },
+    "elements": {
+      "link": {
+        "color": { "text": "var(--wp--preset--color--blue)" }
+      }
+    }
+  }
+}
